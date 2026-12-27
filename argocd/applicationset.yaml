@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: sample-app-environments
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: staging
+            namespace: sample-app-staging
+            path: overlays/staging
+          - env: production
+            namespace: sample-app-prod
+            path: overlays/production
+  template:
+    metadata:
+      name: "sample-app-{{env}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://git.example.invalid/org/gitops-repo.git
+        targetRevision: main
+        path: "{{path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

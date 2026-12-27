@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="K3s GitOps Security Flow">
+  <rect width="880" height="220" rx="14" fill="#0b1220"/>
+  <rect x="28" y="42" width="180" height="136" rx="12" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="118" y="78" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700">GitLab / GitHub CI</text>
+  <text x="118" y="108" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">CVE Gate (HIGH/CRIT)</text>
+  <text x="118" y="130" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">skip_ci blocked</text>
+  <text x="118" y="152" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Pinned image tags</text>
+  <line x1="208" y1="110" x2="262" y2="110" stroke="#64748b" stroke-width="2"/>
+  <polygon points="262,104 274,110 262,116" fill="#64748b"/>
+  <rect x="276" y="42" width="210" height="136" rx="12" fill="#0f2530" stroke="#10b981" stroke-width="1.8"/>
+  <text x="381" y="78" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700">Argo CD ApplicationSet</text>
+  <text x="381" y="108" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">Kustomize Base</text>
+  <text x="381" y="130" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">staging / production</text>
+  <text x="381" y="152" text-anchor="middle" fill="#38bdf8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">prune + selfHeal</text>
+  <line x1="486" y1="110" x2="540" y2="110" stroke="#10b981" stroke-width="2"/>
+  <polygon points="540,104 552,110 540,116" fill="#10b981"/>
+  <rect x="554" y="42" width="298" height="136" rx="12" fill="#132038" stroke="#64748b" stroke-width="1.5"/>
+  <text x="703" y="78" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700">K3s Namespace (Restricted)</text>
+  <text x="703" y="108" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">Non-root · Read-only FS · Drop ALL</text>
+  <text x="703" y="130" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">Default-deny NetworkPolicy</text>
+  <text x="703" y="152" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">ExternalSecret · PDB · Probes</text>
+</svg>
