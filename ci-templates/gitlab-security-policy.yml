@@ -1,0 +1,17 @@
+# Example GitLab Pipeline Execution Policy template
+# Blocks high/critical CVEs and prevents ad-hoc CI bypasses.
+variables:
+  SECURE_ANALYZERS_PREFIX: "registry.gitlab.com/security-products"
+  CI_DEBUG_TRACE: "false"
+
+security_dependency_gate:
+  stage: test
+  image: aquasec/trivy:0.58.2
+  allow_failure: false
+  script:
+    - trivy fs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed .
+  rules:
+    - if: '$CI_COMMIT_MESSAGE =~ /\[skip ci\]/i'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
